@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Checkout | Hue Verse</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<section class="checkout-page">
+
+<h1>Secure Checkout</h1>
+<p>Complete your order safely</p>
+
+<div class="checkout-container">
+
+<form class="checkout-form">
+
+<h2>Shipping Details</h2>
+
+<input type="text" placeholder="Full Name" required>
+
+<input type="email" placeholder="Email" required>
+
+<input type="text" placeholder="Address" required>
+
+<input type="text" placeholder="City" required>
+
+<input type="text" placeholder="Pincode" required>
+
+<input type="tel" placeholder="Phone Number" required>
+
+
+<h2>Payment Method</h2>
+
+<select>
+<option>Cash On Delivery</option>
+<option>UPI Payment</option>
+<option>Debit / Credit Card</option>
+</select>
+
+<button type="button" onclick="placeOrder()" class="place-order-btn">
+Place Order
+</button>
+
+</form>
+
+</div>
+
+</section>
+
+
+<script>
+
+function placeOrder(){
+
+localStorage.removeItem("cart");
+
+alert("🎉 Order Placed Successfully!");
+
+window.location.href="order-success.html";
+
+}
+
+</script>
+
+</body>
+
+</html>

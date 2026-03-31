@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+<title>Order Successful | Hue Verse</title>
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+
+<!-- LOADER -->
+<div class="loader">
+<div class="loader-logo">
+Hue Verse ✨
+</div>
+</div>
+
+
+<div class="sale-banner">
+<div class="sale-text">
+✨ GRAND LAUNCH SALE 30% OFF | FREE SHIPPING ABOVE ₹999 ✨
+</div>
+</div>
+
+
+<header class="navbar">
+
+<div class="brand">
+<h1>Hue Verse</h1>
+<span>All Shades, All People</span>
+</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="skin-tools.html">Skin Tools</a>
+<a href="reviews.html">Reviews</a>
+<a href="contact.html">Contact</a>
+<a href="login.html">Login</a>
+</nav>
+
+<button class="dark-toggle" onclick="toggleDark()">🌙</button>
+
+</header>
+
+
+
+<!-- ORDER SUCCESS SECTION -->
+
+<section class="order-success">
+
+<div class="success-card">
+
+<div class="success-icon">
+✓
+</div>
+
+<h1>Order Placed Successfully</h1>
+
+<p>
+Thank you for shopping with Hue Verse.  
+Your order has been confirmed and will be shipped soon.
+</p>
+
+<div class="order-details">
+
+<div class="order-box">
+<h3>Order Number</h3>
+<p id="orderNumber"></p>
+</div>
+
+<div class="order-box">
+<h3>Estimated Delivery</h3>
+<p>3-5 Business Days</p>
+</div>
+
+</div>
+
+
+<div class="success-buttons">
+
+<a href="products.html" class="continue-btn">
+Continue Shopping
+</a>
+
+<a href="index.html" class="home-btn">
+Back to Home
+</a>
+
+</div>
+
+</div>
+
+</section>
+
+
+
+<div class="floating-cart" onclick="window.location='cart.html'">
+🛒 <span id="cartCountFloat">0</span>
+</div>
+
+<button id="backToTop">↑</button>
+
+
+<script>
+
+/* Generate Random Order Number */
+
+const orderNumber = "HV" + Math.floor(Math.random()*1000000);
+
+document.getElementById("orderNumber").innerText = orderNumber;
+
+</script>
+
+<script src="script.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+<script>
+confetti({
+particleCount: 150,
+spread: 70,
+origin: { y: 0.6 }
+});
+</script>
+
+</body>
+
+</html>

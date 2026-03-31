@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Login | Hue Verse</title>
+<link rel="stylesheet" href="style.css">
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+</head>
+
+<body>
+
+<section class="auth-page">
+
+<div class="auth-left">
+<h1>Hue Verse</h1>
+<p>Luxury Beauty For Every Shade</p>
+</div>
+
+<div class="auth-container">
+
+<div class="auth-box">
+
+<h2>Welcome Back</h2>
+<p class="auth-sub">Login to continue</p>
+
+<input type="text" id="username" placeholder="Username">
+
+<input type="password" id="password" placeholder="Password">
+
+<button type="button" onclick="login()" class="auth-btn">
+Login
+</button>
+
+<button type="button" onclick="signup()" class="auth-btn-outline">
+Create Account
+</button>
+
+<p id="authMessage"></p>
+
+</div>
+
+</div>
+
+</section>
+
+<script>
+
+function login(){
+
+const username = document.getElementById("username").value;
+const password = document.getElementById("password").value;
+const message = document.getElementById("authMessage");
+
+if(username === "" || password === ""){
+message.innerText = "Please fill all fields";
+message.style.color = "red";
+return;
+}
+
+localStorage.setItem("user", username);
+
+message.innerText = "Login Successful";
+message.style.color = "green";
+
+setTimeout(function(){
+window.location.href = "products.html";
+},800);
+
+}
+
+function signup(){
+
+const username = document.getElementById("username").value;
+const password = document.getElementById("password").value;
+const message = document.getElementById("authMessage");
+
+if(username && password){
+localStorage.setItem("user", username);
+localStorage.setItem("pass", password);
+
+message.innerText = "Account Created";
+message.style.color = "green";
+}else{
+message.innerText = "Fill all fields";
+message.style.color = "red";
+}
+
+}
+
+</script>
+
+</body>
+</html>

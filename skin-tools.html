@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Skin Tools</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<div class="sale-banner">
+<div class="sale-text">
+✨ GRAND LAUNCH SALE 30% OFF | FREE SHIPPING ABOVE ₹999 ✨
+</div>
+</div>
+
+
+
+<header class="navbar">
+
+<div class="brand">
+<h1>Hue Verse</h1>
+<span>All Shades, All People</span>
+</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="skin-tools.html">Skin Tools</a>
+<a href="reviews.html">Reviews</a>
+<a href="contact.html">Contact</a>
+<a href="login.html">Login</a>
+</nav>
+
+
+</header>
+<!-- HERO -->
+<section class="skin-hero">
+
+<div class="skin-hero-content">
+
+<h1>AI Skin Analyzer</h1>
+
+<p>
+Discover your perfect skincare routine tailored for your skin type.  
+Get personalized recommendations designed for every shade and identity.
+</p>
+
+<div class="skin-hero-buttons">
+<a href="#tools" class="hero-btn">Start Analysis</a>
+<a href="products.html" class="hero-btn-outline">Explore Products</a>
+</div>
+
+</div>
+
+</section>
+
+<section id="tools" class="tools premium-tools">
+
+<h2>Find Your Perfect Skin Care Routine</h2>
+
+<div class="tool-card">
+
+<h3>Select Your Skin Type</h3>
+
+<button type="button" onclick="selectType('Dry')">Dry</button>
+<button type="button" onclick="selectType('Oily')">Oily</button>
+<button type="button" onclick="selectType('Combination')">Combination</button>
+<button type="button" onclick="selectType('Sensitive')">Sensitive</button>
+
+</div>
+
+<div id="toolResult" class="tool-result">
+Choose your skin type to see recommendations
+</div>
+
+</section>
+
+<script>
+
+function selectType(type){
+
+const result = document.getElementById("toolResult");
+
+if(type === "Dry"){
+result.innerHTML = `
+<h3>✨ Dry Skin Routine</h3>
+<p>Use hydrating cleanser and cream moisturizer.</p>
+<ul>
+<li>Glow Foundation</li>
+<li>Hydra Moisturizer</li>
+<li>Soft Primer</li>
+</ul>
+`;
+}
+
+else if(type === "Oily"){
+result.innerHTML = `
+<h3>✨ Oily Skin Routine</h3>
+<p>Use oil control skincare and matte foundation.</p>
+<ul>
+<li>Matte Skin Tint</li>
+<li>Oil Control Cream</li>
+<li>Setting Powder</li>
+</ul>
+`;
+}
+
+else if(type === "Combination"){
+result.innerHTML = `
+<h3>✨ Combination Skin Routine</h3>
+<p>Use balanced skincare.</p>
+<ul>
+<li>Glow Foundation</li>
+<li>Soft Eyeshadow</li>
+<li>Light Moisturizer</li>
+</ul>
+`;
+}
+
+else if(type === "Sensitive"){
+result.innerHTML = `
+<h3>✨ Sensitive Skin Routine</h3>
+<p>Use gentle fragrance-free products.</p>
+<ul>
+<li>Hydra Moisturizer</li>
+<li>Gentle Foundation</li>
+<li>Mineral Powder</li>
+</ul>
+`;
+}
+
+}
+
+</script>
+
+</body>
+</html>

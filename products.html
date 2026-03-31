@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Products | Hue Verse</title>
+<link rel="stylesheet" href="style.css">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+<!-- LOADER -->
+<div class="loader">
+<div class="loader-logo">
+Hue Verse ✨
+</div></div>
+
+<div class="sale-banner">
+<div class="sale-text">
+✨ GRAND LAUNCH SALE 30% OFF | FREE SHIPPING ABOVE ₹999 ✨
+</div>
+</div>
+
+<header class="navbar">
+
+<div class="brand">
+<h1>Hue Verse</h1>
+<span>All Shades, All People</span>
+</div>
+
+<nav>
+<a href="index.html">Home</a>
+<a href="products.html">Products</a>
+<a href="skin-tools.html">Skin Tools</a>
+<a href="reviews.html">Reviews</a>
+<a href="contact.html">Contact</a>
+<a href="login.html">Login</a>
+</nav>
+
+
+</header>
+
+<section class="products-hero">
+<h1>Luxury Beauty Collection</h1>
+<p>Find your perfect match crafted for every shade</p>
+</section>
+
+<section id="products">
+
+<h2>Our Premium Products</h2>
+
+<div class="search-box">
+<input type="text" id="searchProduct" placeholder="Search Products...">
+</div>
+
+<div class="filters">
+
+<select id="genderFilter">
+<option value="all">Gender</option>
+<option value="men">Men</option>
+<option value="women">Women</option>
+</select>
+
+<select id="toneFilter">
+<option value="all">Skin Tone</option>
+<option value="fair">Fair</option>
+<option value="medium">Medium</option>
+<option value="tan">Tan</option>
+<option value="dark">Dark</option>
+</select>
+
+<select id="typeFilter">
+<option value="all">Skin Type</option>
+<option value="dry">Dry</option>
+<option value="oily">Oily</option>
+<option value="combination">Combination</option>
+<option value="sensitive">Sensitive</option>
+</select>
+
+</div>
+
+<div class="product-grid">
+
+<!-- PRODUCT -->
+<div class="product-card" data-gender="women" data-tone="fair" data-type="dry">
+<img src="images/foundation.jpg">
+<h3>Glow Foundation</h3>
+<p>₹799</p>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+<button onclick="addToCart(this)" class="cart-btn">
+Add to Cart
+</button>
+</div>
+
+<div class="product-card" data-gender="men" data-tone="medium" data-type="oily">
+<img src="images/skin-tint.jpg">
+<h3>Matte Skin Tint</h3>
+<p>₹699</p>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+<button onclick="addToCart(this)" class="cart-btn">
+Add to Cart
+</button>
+</div>
+
+<div class="product-card" data-gender="women" data-tone="dark" data-type="combination">
+<img src="images/lipstick.jpg">
+<h3>Bold Lipstick</h3>
+<p>₹499</p>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+<button onclick="addToCart(this)" class="cart-btn">
+Add to Cart
+</button>
+</div>
+
+<div class="product-card" data-gender="men" data-tone="tan" data-type="sensitive">
+<img src="images/moisturizer.jpg">
+<h3>Hydra Moisturizer</h3>
+<p>₹549</p>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+<button onclick="addToCart(this)" class="cart-btn">
+Add to Cart
+</button>
+</div>
+
+<div class="product-card" data-gender="women" data-tone="medium" data-type="oily">
+<img src="images/eyeshadow.jpg">
+<h3>Soft Eyeshadow</h3>
+<p>₹649</p>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+<button onclick="addToCart(this)" class="cart-btn">
+Add to Cart
+</button>
+</div>
+
+<div class="product-card" data-gender="men" data-tone="dark" data-type="dry">
+<img src="images/mens-cream.jpg">
+<h3>Daily Face Cream</h3>
+<p>₹599</p>
+<div class="rating">⭐⭐⭐⭐⭐</div>
+<button onclick="addToCart(this)" class="cart-btn">
+Add to Cart
+</button>
+</div>
+
+</div>
+
+</section>
+
+<button id="backToTop">↑</button>
+
+<script>
+
+document.addEventListener("DOMContentLoaded", function(){
+
+const genderFilter = document.getElementById("genderFilter");
+const toneFilter = document.getElementById("toneFilter");
+const typeFilter = document.getElementById("typeFilter");
+
+const products = document.querySelectorAll(".product-card");
+
+function filterProducts(){
+
+const gender = genderFilter.value;
+const tone = toneFilter.value;
+const type = typeFilter.value;
+
+products.forEach(function(product){
+
+const pGender = product.dataset.gender;
+const pTone = product.dataset.tone;
+const pType = product.dataset.type;
+
+let show = true;
+
+if(gender !== "all" && gender !== pGender){
+show = false;
+}
+
+if(tone !== "all" && tone !== pTone){
+show = false;
+}
+
+if(type !== "all" && type !== pType){
+show = false;
+}
+
+if(show){
+product.style.display = "block";
+}else{
+product.style.display = "none";
+}
+
+});
+
+}
+
+genderFilter.addEventListener("change", filterProducts);
+toneFilter.addEventListener("change", filterProducts);
+typeFilter.addEventListener("change", filterProducts);
+
+});
+
+/* ===== SIMPLE WORKING CART ===== */
+
+function addToCart(button){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+const card = button.closest(".product-card");
+
+const name = card.querySelector("h3").innerText;
+const price = card.querySelector("p").innerText;
+
+const existing = cart.find(item => item.name === name);
+
+if(existing){
+existing.qty += 1;
+}else{
+cart.push({
+name:name,
+price:price,
+qty:1
+});
+}
+
+localStorage.setItem("cart", JSON.stringify(cart));
+
+updateCartCount();
+
+}
+
+
+/* ===== UPDATE FLOATING CART ===== */
+
+function updateCartCount(){
+
+let cart = JSON.parse(localStorage.getItem("cart")) || [];
+
+let total = 0;
+
+cart.forEach(item=>{
+total += item.qty;
+});
+
+document.getElementById("cartCountFloat").innerText = total;
+
+}
+
+
+/* ===== LOAD COUNT ===== */
+
+window.onload = function(){
+updateCartCount();
+}
+
+</script>
+
+<!-- FLOATING CART -->
+<div class="floating-cart" onclick="window.location.href='cart.html'">
+🛒 <span id="cartCountFloat">0</span>
+</div>
+<script src="script.js"></script>
+
+</body>
+</html>
